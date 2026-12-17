@@ -11,16 +11,16 @@ library(ggtext)
 library(readxl)
 
 # main results
-results_yin <- read.csv("N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Tables/combined_results_raw_yin") %>% mutate(dataset = "Young in Norway")
-results_soep <- read.csv("N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Tables/combined_results_raw_soep") %>% mutate(dataset = "SOEP  (GER)")
-results_freda <- read.csv("N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Tables/combined_results_raw_freda") %>% mutate(dataset = "Pairfam  (GER)")
-results_ukhp <- read.csv("N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Tables/combined_results_raw_ukhp") %>% mutate(dataset = "Understanding<br>Society (UK)")
+results_yin <- read.csv("/Loneliness_Family_Transitions/Results/Tables/combined_results_raw_yin") %>% mutate(dataset = "Young in Norway")
+results_soep <- read.csv("/Loneliness_Family_Transitions/Results/Tables/combined_results_raw_soep") %>% mutate(dataset = "SOEP  (GER)")
+results_freda <- read.csv("/Loneliness_Family_Transitions/Results/Tables/combined_results_raw_freda") %>% mutate(dataset = "Pairfam  (GER)")
+results_ukhp <- read.csv("/Loneliness_Family_Transitions/Results/Tables/combined_results_raw_ukhp") %>% mutate(dataset = "Understanding<br>Society (UK)")
 
 # mediation results
-yin_med_data <- read.csv("N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Tables/mediate_yin_est")
-soep_med_data <- read.csv("N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Tables/mediate_soep_est")
-freda_med_data <- read.csv("N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Tables/mediate_freda_est")
-ukhp_med_data <- read.csv("N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Tables/mediate_ukhp_est")
+yin_med_data <- read.csv("/Loneliness_Family_Transitions/Results/Tables/mediate_yin_est")
+soep_med_data <- read.csv("/Loneliness_Family_Transitions/Results/Tables/mediate_soep_est")
+freda_med_data <- read.csv("/Loneliness_Family_Transitions/Results/Tables/mediate_freda_est")
+ukhp_med_data <- read.csv("/Loneliness_Family_Transitions/Results/Tables/mediate_ukhp_est")
 
 
 
@@ -70,7 +70,7 @@ meta_surv_prob <- effect_estimates_surv_prob %>%
 
 meta_effect_estimates <- rbind(meta_HR, meta_surv_prob) %>% 
   arrange(effect, event_type, adjustment)
-write.csv(meta_effect_estimates, "N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Tables/meta_effect_estimates_raw.csv")
+write.csv(meta_effect_estimates, "/Loneliness_Family_Transitions/Results/Tables/meta_effect_estimates_raw.csv")
 
 meta_effect_estimates_table <- meta_effect_estimates %>% 
   mutate(across(c(estimate, `2.5 %`, `97.5 %`),
@@ -79,13 +79,13 @@ meta_effect_estimates_table <- meta_effect_estimates %>%
   select(effect, event_type, adjustment, estimate) %>% 
   pivot_wider(names_from = event_type,
               values_from = estimate) 
-write.csv(meta_effect_estimates_table, "N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Tables/meta_effect_estimates_table.csv")
+write.csv(meta_effect_estimates_table, "/Loneliness_Family_Transitions/Results/Tables/meta_effect_estimates_table.csv")
 
 windowsFonts(Times = windowsFont("Times New Roman"))
 grey_country <- c("Pairfam  (GER)", "Young in Norway")
 spec_colors <- palette.colors(palette = "Okabe-Ito")[c(1,6,7)]
 
-meta_effect_estimates <- read_csv("N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Tables/meta_effect_estimates_raw.csv")[,-1]
+meta_effect_estimates <- read_csv("/Loneliness_Family_Transitions/Results/Tables/meta_effect_estimates_raw.csv")[,-1]
 plot_meta_HR <- filter(meta_effect_estimates, effect == "hazard_ratio") %>% 
   mutate(dataset = "**POOLED<br>ESTIMATE**", `X2.5..` = `2.5 %`, `X97.5..` = `97.5 %`) %>% 
   select(event_type, adjustment, estimate, `X2.5..`, `X97.5..`, dataset) %>% 
@@ -129,7 +129,7 @@ plot_meta_HR <- filter(meta_effect_estimates, effect == "hazard_ratio") %>%
        color = "Adjustment")
 
 ggsave(filename = "plot_meta_HR.jpeg",
-       path = "N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Graphs", 
+       path = "/Loneliness_Family_Transitions/Results/Graphs", 
        width = 14, 
        height = 8,  
        bg="white",
@@ -179,7 +179,7 @@ plot_meta_MD <- filter(meta_effect_estimates, effect == "surv_prob_diff") %>%
        color = "Adjustment")
 
 ggsave(filename = "plot_meta_MD.jpeg",
-       path = "N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Graphs", 
+       path = "/Loneliness_Family_Transitions/Results/Graphs", 
        width = 14, 
        height = 8,  
        bg="white",
@@ -187,7 +187,7 @@ ggsave(filename = "plot_meta_MD.jpeg",
 
 combined_plot_meta <- plot_grid(plot_meta_MD, plot_meta_HR, ncol = 1) 
 ggsave(filename = "combined_plot_meta.jpeg",
-       path = "N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Graphs", 
+       path = "/Loneliness_Family_Transitions/Results/Graphs", 
        width = 14, 
        height = 16,  
        bg="white",
@@ -245,7 +245,7 @@ combined_mediation <- rbind(mutate(soep_med_data, dataset = "SOEP (Germany)"),
   pivot_wider(names_from = "event_type",
               values_from = "pm_full") %>% 
   select(dataset, mediator, Cohabitation, Marriage, Parenthood)
-write.csv(combined_mediation, "N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Tables/combined_mediation.csv")
+write.csv(combined_mediation, "/Loneliness_Family_Transitions/Results/Tables/combined_mediation.csv")
 
 windowsFonts(Times = windowsFont("TT Times New Roman"))
 soep_plot_med <- ggplot(soep_med_data, 
@@ -349,7 +349,7 @@ plot_mediation <- ggdraw() +
   theme(plot.background = element_rect(fill = "white", color = NA))
 
 ggsave(filename = "plot_mediation.jpeg",
-       path = "N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Graphs", 
+       path = "/Loneliness_Family_Transitions/Results/Graphs", 
        width = 22, 
        height = 10,  
        bg="white",
