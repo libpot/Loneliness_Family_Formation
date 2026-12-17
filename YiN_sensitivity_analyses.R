@@ -20,8 +20,8 @@ library(cowplot)
 
 
 # data loading
-imp_family_form_dataset_raw <- read.csv("N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Data/imp_family_form_dataset")
-family_form_dataset <- read.csv("N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Data/family_form_data")
+imp_family_form_dataset_raw <- read.csv("/Loneliness_Family_Transitions/Data/imp_family_form_dataset")
+family_form_dataset <- read.csv("/Loneliness_Family_Transitions/Data/family_form_data")
 
 # data re-formatting 
 imp_family_form_dataset <- imp_family_form_dataset_raw %>% 
@@ -64,7 +64,7 @@ sex_results <- select(sex_models, male, female) %>%
   pivot_wider(names_from = "event_type",
               values_from = "est") %>% 
   select(sex, cohab, marr, child)
-write.csv(sex_results, "N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Tables/sex_results")
+write.csv(sex_results, "/Loneliness_Family_Transitions/Results/Tables/sex_results")
 
 ### DIRECT MEASURE OF LONELINESS ###
 direct_models <- imp_family_form_dataset %>%
@@ -91,7 +91,7 @@ direct_results <- select(direct_models, hazard_ratio_unadj) %>%
   pivot_wider(names_from = "event_type",
               values_from = "est") %>% 
   select(cohab, marr, child)
-write.csv(direct_results, "N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Tables/direct_results")
+write.csv(direct_results, "/Loneliness_Family_Transitions/Results/Tables/direct_results")
 
 
 
@@ -124,7 +124,7 @@ twoSD_results <- select(twoSD_models, hazard_ratio_unadj) %>%
   pivot_wider(names_from = "event_type",
               values_from = "est") %>% 
   select(cohab, marr, child)
-write.csv(twoSD_results, "N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Tables/twoSD_results")
+write.csv(twoSD_results, "/Loneliness_Family_Transitions/Results/Tables/twoSD_results")
 
 
 
