@@ -11,19 +11,19 @@ library(mice)
 
 
 # data loading
-ukhp_3_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/UKHP/c_indresp.sav") 
-ukhp_5_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/UKHP/e_indresp.sav") 
-ukhp_6_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/UKHP/f_indresp.sav") 
-ukhp_7_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/UKHP/g_indresp.sav") 
-ukhp_8_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/UKHP/h_indresp.sav") 
-ukhp_9_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/UKHP/i_indresp.sav") # col_select = c("pidp", "i_dvage", "i_intdaty_dv", "i_scisolate", "i_sclackcom", "i_scleftout", "i_sclonely")) #%>% mutate(wave = 9) %>% rename_with(~ str_remove(.x, "^i_|^j_|^k_|^l_|^m_|^n_|^o_")) 
-ukhp_10_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/UKHP/j_indresp.sav")
-ukhp_11_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/UKHP/k_indresp.sav")
-ukhp_12_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/UKHP/l_indresp.sav")
-ukhp_13_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/UKHP/m_indresp.sav")
-ukhp_14_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/UKHP/n_indresp.sav")
-ukhp_15_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/UKHP/o_indresp.sav") 
-xwavedat_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/UKHP/xwavedat.sav")
+ukhp_3_raw <- read_sav("/Data/UKHP/c_indresp.sav") 
+ukhp_5_raw <- read_sav("/Data/UKHP/e_indresp.sav") 
+ukhp_6_raw <- read_sav("/Data/UKHP/f_indresp.sav") 
+ukhp_7_raw <- read_sav("/Data/UKHP/g_indresp.sav") 
+ukhp_8_raw <- read_sav("/Data/UKHP/h_indresp.sav") 
+ukhp_9_raw <- read_sav("/Data/UKHP/i_indresp.sav") # col_select = c("pidp", "i_dvage", "i_intdaty_dv", "i_scisolate", "i_sclackcom", "i_scleftout", "i_sclonely")) #%>% mutate(wave = 9) %>% rename_with(~ str_remove(.x, "^i_|^j_|^k_|^l_|^m_|^n_|^o_")) 
+ukhp_10_raw <- read_sav("/Data/UKHP/j_indresp.sav")
+ukhp_11_raw <- read_sav("/Data/UKHP/k_indresp.sav")
+ukhp_12_raw <- read_sav("/Data/UKHP/l_indresp.sav")
+ukhp_13_raw <- read_sav("/Data/UKHP/m_indresp.sav")
+ukhp_14_raw <- read_sav("/Data/UKHP/n_indresp.sav")
+ukhp_15_raw <- read_sav("/Data/UKHP/o_indresp.sav") 
+xwavedat_raw <- read_sav("/Data/UKHP/xwavedat.sav")
 ukhp_longi_partici <- Reduce(function(x, y) merge(x, y, by = "pidp", all = TRUE),
                              list(ukhp_9_raw[,c("pidp", "i_intdaty_dv")], ukhp_10_raw[,c("pidp", "j_intdaty_dv")], ukhp_11_raw[,c("pidp", "k_intdaty_dv")], ukhp_12_raw[,c("pidp", "l_intdaty_dv")], ukhp_13_raw[,c("pidp", "m_intdaty_dv")], ukhp_14_raw[,c("pidp", "n_intdaty_dv")], ukhp_15_raw[,c("pidp", "o_intdaty_dv")])) %>% 
   pivot_longer(values_to = "year",
@@ -251,7 +251,7 @@ ukhp_dataset <- Reduce(function(x, y) merge(x, y, by = "pidp", all = TRUE),
          j_ncrr1, k_friend_support, j_ypnpal,
          j_selfesteem, j_scghq1_dv, j_sf12mcs_dv, j_sclfsato, 
          j_fimnlabgrs_dv, k_labor_market_excl)
-write.csv(ukhp_dataset, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/ukhp_dataset")
+write.csv(ukhp_dataset, "/Data/ukhp_dataset")
 
 
 
@@ -298,7 +298,7 @@ sample_charact <- rbind(sample_charact_cat, sample_charact_conti) %>%
                                         "f_selfesteem", "g_scghq1_dv", "g_sf12mcs_dv", "g_sclfsato"), 
                        ordered = TRUE)) %>% 
   arrange(name)
-write.csv(sample_charact, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/UKHP/ukhp_sample_charact")
+write.csv(sample_charact, "/Results/UKHP/ukhp_sample_charact")
 
 # FAMILY OUTCOMES
 family_event <- ukhp_dataset %>% 
@@ -321,7 +321,7 @@ family_time <- ukhp_dataset %>%
                           formatC(round(sd(value, na.rm = TRUE), 2), format = "f", digits = 2), ")"))
 
 family_outcome_stats <- rbind(family_event, family_time) 
-write.csv(family_outcome_stats, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/UKHP/ukhp_family_outcome_stats")
+write.csv(family_outcome_stats, "/Results/UKHP/ukhp_family_outcome_stats")
 
 
 
@@ -338,7 +338,7 @@ missing_props <- ukhp_dataset %>%
                names_to = "variable",
                values_to = "value") %>% 
   arrange(desc(value))
-write.csv(missing_props, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/UKHP/missing_props")
+write.csv(missing_props, "/Results/UKHP/missing_props")
 
 
 # dry run for specifying predictors and imputation methods
@@ -367,7 +367,7 @@ Imp1 <- mice(ukhp_dataset,
 plot(Imp1) 
 
 imp_ukhp_dataset <-  complete(Imp1, "long") 
-write.csv(imp_ukhp_dataset, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/imp_ukhp_dataset")
+write.csv(imp_ukhp_dataset, "/Data/imp_ukhp_dataset")
 
           
          
