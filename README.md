@@ -1,5 +1,5 @@
-# Impact of Loneliness in Young People on Family Formation: Population Cohort Evidence from Three European Countries
+# Loneliness and the transition to family life: A multi-cohort causal inference study
 
 This pre-registered study aimed to investigate the impact of severe loneliness in young people on major family transitions, comprising cohabitation, marriage, and parenthood. We applied a causal, propensity score-based modelling approach to population youth cohorts from Germany, Great Britain, and Norway spanning from adolescence to midlife. We hypothesized that severe loneliness in young people is linked to lower rates of subsequent family transitions (Hypothesis 1), that difficulties in forming close social connections, socio-economic marginalization, and poorer mental health represent psychosocial mechanisms underlying these links (Hypothesis 2), and that chronically elevated levels of loneliness, assessed across several years, would be linked to even more pronounced risks (Hypothesis 3). We additionally used a genetically informative, co-twin control design to address unmeasured familial confounding and corroborate the robustness of our analyses. 
 
-This reporisotory contains a full analytical code, comprising data pre-processing and descritpives, main analyses, and sensitivity analyses, separately for each examined dataset.
+This reporisotory contains a full analytical code, comprising data pre-processing and descritpives, main analyses, and sensitivity analyses, separately for each examined dataset, as well as meta-analytical pooling of results.
