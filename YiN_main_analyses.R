@@ -20,8 +20,8 @@ library(cowplot)
 
 
 # data loading
-imp_family_form_dataset_raw <- read.csv("N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Data/imp_family_form_dataset")
-family_form_dataset <- read.csv("N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Data/family_form_data")
+imp_family_form_dataset_raw <- read.csv("/Loneliness_Family_Transitions/Data/imp_family_form_dataset")
+family_form_dataset <- read.csv("/Loneliness_Family_Transitions/Data/family_form_data")
 # n = 3,966 persons; 45,305 person-years
 
 # data re-formatting 
@@ -52,7 +52,7 @@ ggplot(imp_family_form_dataset_raw[imp_family_form_dataset_raw$.imp == 1,],
         axis.text.y = element_blank(),
         axis.ticks.y = element_blank())
 ggsave(filename = "loneliness_distribution.jpeg",
-       path = "N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Graphs", 
+       path = "/Loneliness_Family_Transitions/Results/Graphs", 
        width = 5, 
        height = 5,  
        bg="white",
@@ -160,7 +160,7 @@ combined_unadj_surv_curves <- plot_grid(surv_curve_cohab, surv_curve_marriage, s
              size = 18, fontfamily = "Times")
 
 ggsave(filename = "combined_unadj_surv_curves.jpeg",
-       path = "N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Graphs", 
+       path = "/Loneliness_Family_Transitions/Results/Graphs", 
        width = 14, 
        height = 8,  
        bg="white",
@@ -203,7 +203,7 @@ exp_models <- imp_family_form_dataset_raw %>%
          ESS_ext_trim = map_dbl(.x = weights_ext_trim,
                                 ~ summary(.x)$effective.sample.size["Weighted",]))
 weighted_family_form_data <- select(exp_models, .imp, weights_basic, weights_ext, weights_ext_trim)
-save(weighted_family_form_data, file = "N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/weighted_family_form_data.RData")
+save(weighted_family_form_data, file = "/Loneliness_Family_Transitions/Results/weighted_family_form_data.RData")
 
 # assessing covariate balance
 summary(exp_models$weights_ext[[1]]) # extreme weights (> 10) -> trimming 
@@ -237,13 +237,13 @@ love_plot_ext <- love.plot(weighted_family_form_data$weights_ext_trim[[10]],
                                          depression_1 = "Depressive symptoms")) 
 
 ggsave(filename = "love_plot_ext.jpeg",
-       path = "N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Graphs", 
+       path = "/Loneliness_Family_Transitions/Results/Graphs", 
        width = 6,
        height = 6,
        device = "jpeg",
        dpi=400)
 
-load("N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/weighted_family_form_data.RData")
+load("/Loneliness_Family_Transitions/Results/weighted_family_form_data.RData")
 
 adj_outc_models <- imp_family_form_dataset %>%
   group_by(.imp, event_type) %>% 
@@ -295,7 +295,7 @@ adj_results <- select(adj_outc_models, hazard_ratio_basic:surv_prob_diff_ext) %>
 # summarizing effect estimates
 combined_results_raw <- bind_rows(nonadj_results, adj_results) %>% 
   mutate(effect = str_remove(effect, "_(unadj|basic|ext)$"))
-write.csv(combined_results_raw, "N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Tables/combined_results_raw")
+write.csv(combined_results_raw, "/Loneliness_Family_Transitions/Results/Tables/combined_results_raw")
 
 combined_results <- combined_results_raw %>% 
   mutate(est = paste0(formatC(round(estimate, 2), format = "f", digits = 2), " (", 
@@ -306,7 +306,7 @@ combined_results <- combined_results_raw %>%
               values_from = "est") %>%
   arrange(effect) %>% 
   select(effect, adjustment, cohab, marr, child)
-write.csv(combined_results, "N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Tables/combined_results")
+write.csv(combined_results, "/Loneliness_Family_Transitions/Results/Tables/combined_results")
 
 
 # visualizing adjusted survival curves
@@ -378,7 +378,7 @@ combined_adj_surv_curves <- plot_grid(adj_surv_curve_cohab, adj_surv_curve_marri
              size = 18, fontfamily = "Times")
 
 ggsave(filename = "combined_adj_surv_curves.jpeg",
-       path = "N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Graphs", 
+       path = "/Loneliness_Family_Transitions/Results/Graphs", 
        width = 14, 
        height = 8,  
        bg="white",
@@ -458,7 +458,7 @@ mediate_yin_est <- select(mediate_models, pm, pm_se) %>%
                                     formatC(round(summary(.x)$`upper)`, 2), format = "f", digits = 2), ")"))) %>% 
   ungroup() %>% 
   select(event_type, mediator, pm, pm_full)
-write.csv(mediate_yin_est, "N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Tables/mediate_yin_est")
+write.csv(mediate_yin_est, "/Loneliness_Family_Transitions/Results/Tables/mediate_yin_est")
 
 prop_med_plot_data <- mediate_est %>% 
   ungroup() %>% 
@@ -486,7 +486,7 @@ plot_yin_prop_mediated <- ggplot(prop_med_plot_data,
         legend.position = "bottom")
 
 ggsave(filename = "plot_yin_prop_mediated.jpeg",
-       path = "N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Graphs", 
+       path = "/Loneliness_Family_Transitions/Results/Graphs", 
        width = 5, 
        height = 10,  
        bg="white",
