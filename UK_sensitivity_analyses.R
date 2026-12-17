@@ -21,8 +21,8 @@ library(CMAverse)
 
 
 # data loading
-imp_ukhp_dataset_raw <- read.csv("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/imp_ukhp_dataset")
-ukhp_dataset <- read.csv("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/ukhp_dataset")
+imp_ukhp_dataset_raw <- read.csv("/Data/imp_ukhp_dataset")
+ukhp_dataset <- read.csv("/Data/ukhp_dataset")
 
 # data re-formatting 
 imp_ukhp_dataset <- imp_ukhp_dataset_raw %>% 
@@ -66,7 +66,7 @@ sex_results <- select(sex_models, male, female) %>%
   pivot_wider(names_from = "event_type",
               values_from = "est") %>% 
   select(sex, evercoh_dv, evermar_dv, anychild_dv)
-write.csv(sex_results, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/UKHP/sex_results") 
+write.csv(sex_results, "/Results/UKHP/sex_results") 
 
 ### DIRECT MEASURE OF LONELINESS ###
 direct_models <- imp_ukhp_dataset %>%
@@ -94,7 +94,7 @@ direct_results <- select(direct_models, hazard_ratio_unadj) %>%
   pivot_wider(names_from = "event_type",
               values_from = "est") %>% 
   select(evercoh_dv, evermar_dv, anychild_dv)
-write.csv(direct_results, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/UKHP/direct_results")
+write.csv(direct_results, "/Results/UKHP/direct_results")
 
 
 ### SD-BASED LONELINESS CONTRAST ###
@@ -125,5 +125,5 @@ twoSD_results <- select(twoSD_models, hazard_ratio_unadj) %>%
   pivot_wider(names_from = "event_type",
               values_from = "est") %>% 
   select(evercoh_dv, evermar_dv, anychild_dv)
-write.csv(twoSD_results, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/UKHP/twoSD_results")
+write.csv(twoSD_results, "/Results/UKHP/twoSD_results")
 
