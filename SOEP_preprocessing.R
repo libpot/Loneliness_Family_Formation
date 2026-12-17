@@ -10,18 +10,18 @@ library(tidyverse)
 library(mice)
 
 # data loading
-pl_raw <- fread("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/SOEP/pl.csv") # raw long-format main dataset 
-youthl_raw <- fread("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/SOEP/youthl.csv") 
-jugendl_raw <- fread("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/SOEP/jugendl.csv") 
-biobirth_raw <- fread("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/SOEP/biobirth.csv") 
-biocouply_raw <- fread("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/SOEP/biocouply.csv") 
-biomarsy_raw <- fread("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/SOEP/biomarsy.csv")
-pequiv_raw <- fread("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/SOEP/pequiv.csv")
-ppathl_raw <- fread("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/SOEP/ppathl.csv")
-regionl_raw <- fread("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/SOEP/regionl.csv")
-bioparen_raw <- fread("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/SOEP/bioparen.csv")
-pgen_raw <- fread("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/SOEP/pgen.csv") # raw long-format data (short)
-ppathl_raw <- fread("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/SOEP/ppathl.csv") # individual tracking file
+pl_raw <- fread("/Data/SOEP/pl.csv") # raw long-format main dataset 
+youthl_raw <- fread("/Data/SOEP/youthl.csv") 
+jugendl_raw <- fread("/Data/SOEP/jugendl.csv") 
+biobirth_raw <- fread("/Data/SOEP/biobirth.csv") 
+biocouply_raw <- fread("/Data/SOEP/biocouply.csv") 
+biomarsy_raw <- fread("/Data/SOEP/biomarsy.csv")
+pequiv_raw <- fread("/Data/SOEP/pequiv.csv")
+ppathl_raw <- fread("/Data/SOEP/ppathl.csv")
+regionl_raw <- fread("/Data/SOEP/regionl.csv")
+bioparen_raw <- fread("/Data/SOEP/bioparen.csv")
+pgen_raw <- fread("/Data/SOEP/pgen.csv") # raw long-format data (short)
+ppathl_raw <- fread("/Data/SOEP/ppathl.csv") # individual tracking file
 
 soep_raw <- slice_sample(pl_raw, n = 10000) # subsample to make it less computationally intensive in the initial phase
 
@@ -306,7 +306,7 @@ soep_dataset <- Reduce(function(x, y) merge(x, y, by = "pid", all = TRUE),
          PHQ2_2016, GAD2_2016, selfesteem_2015, life_satisf_2015,
          labor_market_excl_2015, net_monthly_income_2015) %>% 
   filter(!if_any(c(time_to_first_marriage, time_to_first_cohab, time_to_birth), ~ !is.na(.) & . < 0)) # keep only observations who experiences event after baseline (incident cases)
-write.csv(soep_dataset, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/soep_dataset")
+write.csv(soep_dataset, "/Data/soep_dataset")
 
 
 
@@ -352,7 +352,7 @@ sample_charact <- rbind(sample_charact_cat, sample_charact_conti) %>%
                                         "selfesteem_2010", "life_satisf_2010", "affect_wellbeing_2010"), 
                        ordered = TRUE)) %>% 
   arrange(name)
-write.csv(sample_charact, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/SOEP/soep_sample_charact")
+write.csv(sample_charact, "/Results/SOEP/soep_sample_charact")
 
 # FAMILY OUTCOMES
 family_event <- soep_dataset %>% 
@@ -375,7 +375,7 @@ family_time <- soep_dataset %>%
                           formatC(round(sd(value, na.rm = TRUE), 2), format = "f", digits = 2), ")"))
 
 family_outcome_stats <- rbind(family_event, family_time) 
-write.csv(family_outcome_stats, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/SOEP/family_outcome_stats")
+write.csv(family_outcome_stats, "/Results/SOEP/family_outcome_stats")
 
 
 
@@ -392,7 +392,7 @@ missing_props <- soep_dataset %>%
                names_to = "variable",
                values_to = "value") %>% 
   arrange(desc(value))
-write.csv(missing_props, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/SOEP/missing_props")
+write.csv(missing_props, "/Results/SOEP/missing_props")
 
 
 # dry run for specifying predictors and imputation methods
@@ -421,6 +421,6 @@ Imp1 <- mice(soep_dataset,
 plot(Imp1) 
 
 imp_soep_dataset <-  complete(Imp1, "long") 
-write.csv(imp_soep_dataset, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/imp_soep_dataset")
+write.csv(imp_soep_dataset, "/Data/imp_soep_dataset")
 
 
