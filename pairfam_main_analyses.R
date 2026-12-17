@@ -20,8 +20,8 @@ library(CMAverse)
 
 
 # data loading
-imp_freda_dataset_raw <- read.csv("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/imp_freda_dataset")
-freda_dataset <- read.csv("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/freda_dataset")
+imp_freda_dataset_raw <- read.csv("/Data/imp_freda_dataset")
+freda_dataset <- read.csv("/Data/freda_dataset")
 # n = 3,172 persons; 15,619 person-years
 
 # loneliness distribution
@@ -41,7 +41,7 @@ ggplot(imp_freda_dataset_raw[imp_freda_dataset_raw$.imp == 1,],
         axis.text.y = element_blank(),
         axis.ticks.y = element_blank())
 ggsave(filename = "loneliness_distribution.jpeg",
-       path = "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/Pairfam", 
+       path = "/Results/Pairfam", 
        width = 5, 
        height = 5,  
        bg="white",
@@ -155,7 +155,7 @@ combined_unadj_surv_curves <- plot_grid(surv_curve_cohab, surv_curve_marriage, s
              size = 18, fontfamily = "Times")
 
 ggsave(filename = "combined_unadj_surv_curves.jpeg",
-       path = "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/Pairfam", 
+       path = "/Results/Pairfam", 
        width = 14, 
        height = 8,  
        bg="white",
@@ -204,7 +204,7 @@ exp_models <- imp_freda_dataset_raw %>%
          ESS_ext_trim = map_dbl(.x = weights_ext_trim,
                                 ~ summary(.x)$effective.sample.size["Weighted",]))
 weighted_freda_data <- select(exp_models, .imp, weights_basic, weights_ext, weights_ext_trim)
-save(weighted_freda_data, file = "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/Pairfam/weighted_freda_data.RData")
+save(weighted_freda_data, file = "/Results/Pairfam/weighted_freda_data.RData")
 
 # assessing covariate balance
 summary(exp_models$weights_ext[[1]]) # extreme weights (> 10) -> trimming 
@@ -240,13 +240,13 @@ love_plot_ext <- love.plot(exp_models$weights_basic[[3]],
                                          depressive_1 = "Depressive symptoms")) 
 
 ggsave(filename = "love_plot_ext.jpeg",
-       path = "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/Pairfam", 
+       path = "/Results/Pairfam", 
        width = 6,
        height = 6,
        device = "jpeg",
        dpi=400)
 
-load("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/Pairfam/weighted_freda_data.RData")
+load("/Results/Pairfam/weighted_freda_data.RData")
 adj_outc_models <- imp_freda_dataset %>%
   group_by(.imp, event_type) %>% 
   nest() %>% 
@@ -297,7 +297,7 @@ adj_results <- select(adj_outc_models, hazard_ratio_basic:surv_prob_diff_ext) %>
 # summarizing effect estimates
 combined_results_raw <- bind_rows(nonadj_results, adj_results) %>% 
   mutate(effect = str_remove(effect, "_(unadj|basic|ext)$"))
-write.csv(combined_results_raw, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/Pairfam/combined_results_raw")
+write.csv(combined_results_raw, "/Results/Pairfam/combined_results_raw")
 
 
 combined_results <- combined_results_raw %>% 
@@ -309,7 +309,7 @@ combined_results <- combined_results_raw %>%
               values_from = "est") %>% 
   arrange(effect) %>% 
   select(effect, adjustment, coh, mar, child)
-write.csv(combined_results, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/Pairfam/combined_results")
+write.csv(combined_results, "/Results/Pairfam/combined_results")
 
 # visualizing adjusted survival curves
 windowsFonts(Times = windowsFont("Times New Roman"))
@@ -376,7 +376,7 @@ combined_adj_surv_curves <- plot_grid(adj_surv_curve_cohab, adj_surv_curve_marri
              size = 18, fontfamily = "Times")
 
 ggsave(filename = "combined_adj_surv_curves.jpeg",
-       path = "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/Pairfam", 
+       path = "/Results/Pairfam", 
        width = 14, 
        height = 8,  
        bg="white",
@@ -456,5 +456,5 @@ mediate_freda_est <- select(mediate_freda_models, pm, pm_se) %>%
                                     formatC(round(summary(.x)$`upper)`, 2), format = "f", digits = 2), ")"))) %>% 
   ungroup() %>% 
   select(event_type, mediator, pm, pm_full)
-write.csv(mediate_freda_est, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/Pairfam/mediate_freda_est")
+write.csv(mediate_freda_est, "/Results/Pairfam/mediate_freda_est")
 
