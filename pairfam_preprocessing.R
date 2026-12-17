@@ -11,28 +11,28 @@ library(mice)
 
 
 # data loading
-freda_biochild_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/Pairfam/biochild.sav")
-freda_biopart_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/Pairfam/biopart.sav")
-freda_bioparent_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/Pairfam/bioparent.sav")
-freda_parent_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/Pairfam/parent2.sav")
-freda_w1_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/Pairfam/anchor1.sav")
-freda_w2_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/Pairfam/anchor2.sav")
-freda_w3_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/Pairfam/anchor3.sav")
-freda_w4_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/Pairfam/anchor4.sav")
-freda_w5_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/Pairfam/anchor5.sav", col_select = c("id", "wave"))
-freda_w6_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/Pairfam/anchor6.sav")
-freda_w7_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/Pairfam/anchor7.sav", col_select = c("id", "wave"))
-freda_w8_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/Pairfam/anchor8.sav", col_select = c("id", "wave"))
-freda_w9_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/Pairfam/anchor9.sav", col_select = c("id", "wave"))
-freda_w10_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/Pairfam/anchor10.sav", col_select = c("id", "wave"))
-freda_w11_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/Pairfam/anchor11.sav", col_select = c("id", "wave"))
-freda_w12capi_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/Pairfam/anchor12_CAPI.sav", col_select = c("id", "wave"))
-freda_w12cati_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/Pairfam/anchor12_CATI.sav", col_select = c("id", "wave"))
-freda_w13capi_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/Pairfam/anchor13_CAPI.sav", col_select = c("id", "wave"))
-freda_w13cati_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/Pairfam/anchor13_CATI.sav", col_select = c("id", "wave"))
-freda_w14cawi_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/Pairfam/anchor14_CAWI.sav", col_select = c("id", "wave"))
-freda_w14capi_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/Pairfam/anchor14_CAPI.sav", col_select = c("id", "wave"))
-freda_w14papi_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/Pairfam/anchor14_PAPI.sav", col_select = c("id", "wave"))
+freda_biochild_raw <- read_sav("/Data/Pairfam/biochild.sav")
+freda_biopart_raw <- read_sav("/Data/Pairfam/biopart.sav")
+freda_bioparent_raw <- read_sav("/Data/Pairfam/bioparent.sav")
+freda_parent_raw <- read_sav("/Data/Pairfam/parent2.sav")
+freda_w1_raw <- read_sav("/Data/Pairfam/anchor1.sav")
+freda_w2_raw <- read_sav("/Data/Pairfam/anchor2.sav")
+freda_w3_raw <- read_sav("/Data/Pairfam/anchor3.sav")
+freda_w4_raw <- read_sav("/Data/Pairfam/anchor4.sav")
+freda_w5_raw <- read_sav("/Data/Pairfam/anchor5.sav", col_select = c("id", "wave"))
+freda_w6_raw <- read_sav("/Data/Pairfam/anchor6.sav")
+freda_w7_raw <- read_sav("/Data/Pairfam/anchor7.sav", col_select = c("id", "wave"))
+freda_w8_raw <- read_sav("/Data/Pairfam/anchor8.sav", col_select = c("id", "wave"))
+freda_w9_raw <- read_sav("/Data/Pairfam/anchor9.sav", col_select = c("id", "wave"))
+freda_w10_raw <- read_sav("/Data/Pairfam/anchor10.sav", col_select = c("id", "wave"))
+freda_w11_raw <- read_sav("/Data/Pairfam/anchor11.sav", col_select = c("id", "wave"))
+freda_w12capi_raw <- read_sav("/Data/Pairfam/anchor12_CAPI.sav", col_select = c("id", "wave"))
+freda_w12cati_raw <- read_sav("/Data/Pairfam/anchor12_CATI.sav", col_select = c("id", "wave"))
+freda_w13capi_raw <- read_sav("/Data/Pairfam/anchor13_CAPI.sav", col_select = c("id", "wave"))
+freda_w13cati_raw <- read_sav("/Data/Pairfam/anchor13_CATI.sav", col_select = c("id", "wave"))
+freda_w14cawi_raw <- read_sav("/Data/Pairfam/anchor14_CAWI.sav", col_select = c("id", "wave"))
+freda_w14capi_raw <- read_sav("/Data/Pairfam/anchor14_CAPI.sav", col_select = c("id", "wave"))
+freda_w14papi_raw <- read_sav("/Data/Pairfam/anchor14_PAPI.sav", col_select = c("id", "wave"))
 freda_longi_partici <- bind_rows(freda_w1_raw[,c("id", "wave")], freda_w2_raw[,c("id", "wave")], freda_w3_raw[,c("id", "wave")], freda_w4_raw[,c("id", "wave")], 
                                   freda_w5_raw, freda_w6_raw[,c("id", "wave")],freda_w7_raw,freda_w8_raw,freda_w9_raw,freda_w10_raw,freda_w11_raw,
                                   freda_w12capi_raw,freda_w12cati_raw,freda_w13capi_raw,freda_w13cati_raw,freda_w14cawi_raw,freda_w14capi_raw,freda_w14papi_raw) %>% 
@@ -254,7 +254,7 @@ freda_dataset <- Reduce(function(x, y) merge(x, y, by = "id", all = TRUE),
          selfesteem_6, life_satisf_6, psych_distress_6, depressive_6,
          labor_market_excl_6, income_6) %>% 
   filter(!if_any(c(firstchild_dat, firstcoh_dat, firstmar_dat), ~ !is.na(.) & . < 0)) # keep only observations who experiences event after baseline (incident cases)
-write.csv(freda_dataset, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/Pairfam/freda_dataset")
+write.csv(freda_dataset, "/Data/Pairfam/freda_dataset")
 
 
 
@@ -298,7 +298,7 @@ sample_charact <- rbind(sample_charact_cat, sample_charact_conti) %>%
                                         "selfesteem_1", "depressive_1", "life_satisf_1"), 
                        ordered = TRUE)) %>% 
   arrange(name)
-write.csv(sample_charact, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/Pairfam/freda_sample_charact")
+write.csv(sample_charact, "/Results/Pairfam/freda_sample_charact")
 
 # FAMILY OUTCOMES
 family_event <- freda_dataset %>% 
@@ -321,7 +321,7 @@ family_time <- freda_dataset %>%
                           formatC(round(sd(value, na.rm = TRUE), 2), format = "f", digits = 2), ")"))
 
 family_outcome_stats <- rbind(family_event, family_time) 
-write.csv(family_outcome_stats, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/Pairfam/family_outcome_stats")
+write.csv(family_outcome_stats, "/Results/Pairfam/family_outcome_stats")
 
 
 
@@ -338,7 +338,7 @@ missing_props <- freda_dataset %>%
                names_to = "variable",
                values_to = "value") %>% 
   arrange(desc(value))
-write.csv(missing_props, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/Pairfam/missing_props")
+write.csv(missing_props, "/Results/Pairfam/missing_props")
 
 
 # dry run for specifying predictors and imputation methods
@@ -365,4 +365,4 @@ Imp1 <- mice(freda_dataset,
              predictorMatrix = predictor_matrix)
 
 imp_freda_dataset <-  complete(Imp1, "long") 
-write.csv(imp_freda_dataset, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/imp_freda_dataset")
+write.csv(imp_freda_dataset, "/Data/imp_freda_dataset")
