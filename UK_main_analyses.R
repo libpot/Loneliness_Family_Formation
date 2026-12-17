@@ -21,8 +21,8 @@ library(CMAverse)
 
 
 # data loading
-imp_ukhp_dataset_raw <- read.csv("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/imp_ukhp_dataset")
-ukhp_dataset <- read.csv("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/ukhp_dataset")
+imp_ukhp_dataset_raw <- read.csv("/Data/imp_ukhp_dataset")
+ukhp_dataset <- read.csv("/Data/ukhp_dataset")
 # n = 3,463 persons; 13,154 person-years
 
 # data re-formatting 
@@ -54,7 +54,7 @@ ggplot(imp_ukhp_dataset_raw[imp_ukhp_dataset_raw$.imp == 1,],
         axis.text.y = element_blank(),
         axis.ticks.y = element_blank())
 ggsave(filename = "loneliness_distribution.jpeg",
-       path = "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/UKHP", 
+       path = "/Results/UKHP", 
        width = 5, 
        height = 5,  
        bg="white",
@@ -162,7 +162,7 @@ combined_unadj_surv_curves <- plot_grid(surv_curve_cohab, surv_curve_marriage, s
              size = 18, fontfamily = "Times")
 
 ggsave(filename = "combined_unadj_surv_curves.jpeg",
-       path = "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/UKHP", 
+       path = "/Results/UKHP", 
        width = 14, 
        height = 8,  
        bg="white",
@@ -204,9 +204,9 @@ exp_models <- imp_ukhp_dataset_raw %>%
          ESS_ext_trim = map_dbl(.x = weights_ext_trim,
                                 ~ summary(.x)$effective.sample.size["Weighted",]))
 weighted_ukhp_data <- select(exp_models, .imp, weights_basic, weights_ext, weights_ext_trim)
-save(weighted_ukhp_data, file = "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/UKHP/weighted_ukhp_data.RData")
+save(weighted_ukhp_data, file = "/Results/UKHP/weighted_ukhp_data.RData")
 
-load("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/UKHP/weighted_data_analysis.RData")
+load("/Results/UKHP/weighted_data_analysis.RData")
 # assessing covariate balance
 summary(exp_models$weights_ext[[1]]) # extreme weights (> 10) -> trimming 
 summary(exp_models$weights_ext_trim[[1]])
@@ -242,7 +242,7 @@ love_plot_ext <- love.plot(exp_models$weights_ext[[5]],
                                          g_sclfsato = "Life satisfaction")) 
 
 ggsave(filename = "love_plot_ext.jpeg",
-       path = "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/UKHP", 
+       path = "/Results/UKHP", 
        width = 6,
        height = 6,
        device = "jpeg",
@@ -298,7 +298,7 @@ adj_results <- select(adj_outc_models, hazard_ratio_basic:surv_prob_diff_ext) %>
 # summarizing effect estimates
 combined_results_raw <- bind_rows(nonadj_results, adj_results) %>% 
   mutate(effect = str_remove(effect, "_(unadj|basic|ext)$"))
-write.csv(combined_results_raw, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/UKHP/combined_results_raw")
+write.csv(combined_results_raw, "/Results/UKHP/combined_results_raw")
 
 
 combined_results <- combined_results_raw %>% 
@@ -310,7 +310,7 @@ combined_results <- combined_results_raw %>%
               values_from = "est") %>% 
   arrange(effect) %>% 
   select(effect, adjustment, evercoh_dv, evermar_dv, anychild_dv)
-write.csv(combined_results, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/UKHP/combined_results")
+write.csv(combined_results, "/Results/UKHP/combined_results")
 
 
 # visualizing adjusted survival curves
@@ -381,7 +381,7 @@ combined_adj_surv_curves <- plot_grid(adj_surv_curve_cohab, adj_surv_curve_marri
              size = 18, fontfamily = "Times")
 
 ggsave(filename = "combined_adj_surv_curves.jpeg",
-       path = "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/UKHP", 
+       path = "/Results/UKHP", 
        width = 14, 
        height = 8,  
        bg="white",
@@ -461,7 +461,7 @@ mediate_ukhp_est <- select(mediate_ukhp_models, pm, pm_se) %>%
                                     formatC(round(summary(.x)$`upper)`, 2), format = "f", digits = 2), ")"))) %>% 
   ungroup() %>% 
   select(event_type, mediator, pm, pm_full)
-write.csv(mediate_ukhp_est, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/UKHP/mediate_ukhp_est")
+write.csv(mediate_ukhp_est, "/Results/UKHP/mediate_ukhp_est")
 
 prop_med_plot_ukhp_data <- mediate_ukhp_est %>% 
   ungroup() %>% 
@@ -493,7 +493,7 @@ plot_ukhp_prop_mediated <- ggplot(prop_med_plot_ukhp_data,
         legend.position = "bottom")
 
 ggsave(filename = "plot_ukhp_prop_mediated.jpeg",
-       path = "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/UKHP", 
+       path = "/Results/UKHP", 
        width = 4.6, 
        height = 8,  
        bg="white",
