@@ -21,8 +21,8 @@ library(cowplot)
 
 
 # data loading
-imp_soep_dataset_raw <- read.csv("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/imp_soep_dataset")
-soep_dataset <- read.csv("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/soep_dataset")
+imp_soep_dataset_raw <- read.csv("/Data/imp_soep_dataset")
+soep_dataset <- read.csv("/Data/soep_dataset")
 
 
 # data re-formatting 
@@ -69,7 +69,7 @@ sex_results <- select(sex_models, male, female) %>%
   pivot_wider(names_from = "event_type",
               values_from = "est") %>% 
   select(sex, cohabitation, marriage, childbirth)
-write.csv(sex_results, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/SOEP/sex_results")
+write.csv(sex_results, "/Results/SOEP/sex_results")
 
 
 
@@ -98,7 +98,7 @@ direct_results <- select(direct_models, hazard_ratio_unadj) %>%
   pivot_wider(names_from = "event_type",
               values_from = "est") %>% 
   select(cohabitation, marriage, childbirth)
-write.csv(direct_results, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/SOEP/direct_results")
+write.csv(direct_results, "/Results/SOEP/direct_results")
 
 
 
@@ -130,4 +130,4 @@ twoSD_results <- select(twoSD_models, hazard_ratio_unadj) %>%
   pivot_wider(names_from = "event_type",
               values_from = "est") %>% 
   select(cohabitation, marriage, childbirth)
-write.csv(twoSD_results, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/SOEP/twoSD_results")
+write.csv(twoSD_results, "/Results/SOEP/twoSD_results")
