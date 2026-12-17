@@ -13,8 +13,8 @@ library(cowplot)
 ############
 
 # data loading
-imp_soep_dataset_raw <- read.csv("N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Data/imp_soep_dataset")
-soep_dataset <- read.csv("N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Data/soep_dataset")
+imp_soep_dataset_raw <- read.csv("/Loneliness_Family_Transitions/Data/imp_soep_dataset")
+soep_dataset <- read.csv("/Loneliness_Family_Transitions/Data/soep_dataset")
 
 
 # data re-formatting 
@@ -147,8 +147,8 @@ combined_unadj_surv_curves_soep <- plot_grid(surv_curve_cohab_soep, surv_curve_m
 ###############
 
 # data loading
-imp_freda_dataset_raw <- read.csv("N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Data/imp_freda_dataset")
-freda_dataset <- read.csv("N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Data/freda_dataset")
+imp_freda_dataset_raw <- read.csv("/Loneliness_Family_Transitions/Data/imp_freda_dataset")
+freda_dataset <- read.csv("/Loneliness_Family_Transitions/Data/freda_dataset")
 
 # loneliness distribution
 loneliness_pairfam <- ggplot(imp_freda_dataset_raw[imp_freda_dataset_raw$.imp == 1,], 
@@ -276,8 +276,8 @@ combined_unadj_surv_curves_pairfam <- plot_grid(surv_curve_cohab_pairfam, surv_c
 ############
 
 # data loading
-imp_ukhp_dataset_raw <- read.csv("N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Data/imp_ukhp_dataset")
-ukhp_dataset <- read.csv("N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Data/ukhp_dataset")
+imp_ukhp_dataset_raw <- read.csv("/Loneliness_Family_Transitions/Data/imp_ukhp_dataset")
+ukhp_dataset <- read.csv("/Loneliness_Family_Transitions/Data/ukhp_dataset")
 
 # data re-formatting 
 imp_ukhp_dataset <- imp_ukhp_dataset_raw %>% 
@@ -410,8 +410,8 @@ combined_unadj_surv_curves_ukhp <- plot_grid(surv_curve_cohab_ukhp, surv_curve_m
 #######################
 
 # data loading
-imp_family_form_dataset_raw <- read.csv("N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Data/imp_family_form_dataset")
-family_form_dataset <- read.csv("N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Data/family_form_data")
+imp_family_form_dataset_raw <- read.csv("/Loneliness_Family_Transitions/Data/imp_family_form_dataset")
+family_form_dataset <- read.csv("/Loneliness_Family_Transitions/Data/family_form_data")
 
 # data re-formatting 
 imp_family_form_dataset <- imp_family_form_dataset_raw %>% 
@@ -549,7 +549,7 @@ combined_unadj_curves <- plot_grid(combined_unadj_surv_curves_soep,
   #           size = 18, fontfamily = "Times")
 
 ggsave(filename = "combined_unadj_curves.jpeg",
-       path = "N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Graphs", 
+       path = "/Loneliness_Family_Transitions/Results/Graphs", 
        width = 10, 
        height = 18,  
        bg="white",
@@ -567,7 +567,7 @@ combined_histos <- plot_grid(loneliness_soep,
      #        size = 18, fontfamily = "Times")
 
 ggsave(filename = "combined_histos.jpeg",
-       path = "N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Graphs", 
+       path = "/Loneliness_Family_Transitions/Results/Graphs", 
        width = 7, 
        height = 7,  
        bg="white",
