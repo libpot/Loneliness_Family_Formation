@@ -10,17 +10,17 @@ library(tidyverse)
 library(mice)
 
 # data loading
-master_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/TwinLife/ZA6701_master_v9-0-0.sav") 
-w1_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/TwinLife/ZA6701_person_wid1_v9-0-0.sav") %>% mutate(sdate_1 = yea_pq + (mon_pq - 1) / 12)
-w2_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/TwinLife/ZA6701_person_wid2_v9-0-0.sav") %>% mutate(lev1100_2 = lev1100, lev0500_2 = lev0500, sdate_2 = yea_pq + (mon_pq - 1) / 12)
-w3_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/TwinLife/ZA6701_person_wid3_v9-0-0.sav") %>% mutate(lev1100_3 = lev1100, lev0500_3 = lev0500, tra0600_3 = tra0600, sdate_3 = yea_pq + (mon_pq - 1) / 12)
-w4_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/TwinLife/ZA6701_person_wid4_v9-0-0.sav") %>% mutate(lev1100_4 = lev1100, lev0500_4 = lev0500, sdate_4 = yea_pq + (mon_pq - 1) / 12)
-w5_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/TwinLife/ZA6701_person_wid5_v9-0-0.sav") %>% mutate(lev1100_5 = lev1100, lev0500_5 = lev0500, tra0600_5 = tra0600, sdate_5 = yea_pq + (mon_pq - 1) / 12)
-w6_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/TwinLife/ZA6701_person_wid6_v9-0-0.sav") %>% mutate(tra0600_6 = tra0600, sdate_6 = yea_pq + (mon_pq - 1) / 12)
-w7_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/TwinLife/ZA6701_person_wid7_v9-0-0.sav") %>% mutate(lev1100_7 = lev1100, lev0500_7 = lev0500, tra0600_7 = tra0600, sdate_7 = yea_pq + (mon_pq - 1) / 12)
-w8_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/TwinLife/ZA6701_person_wid8_v9-0-0.sav") %>% mutate(tra0600_8 = tra0600, sdate_8 = yea_pq + (mon_pq - 1) / 12)
-w9_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/TwinLife/ZA6701_person_wid9_v9-0-0.sav") %>% mutate(lev1100_9 = lev1100, lev0500_9 = lev0500, tra0600_9 = tra0600, sdate_9 = yea_pq + (mon_pq - 1) / 12)
-cot_raw <- read_sav("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/TwinLife/ZA6701_cot_v9-0-0.sav")
+master_raw <- read_sav("/Data/TwinLife/ZA6701_master_v9-0-0.sav") 
+w1_raw <- read_sav("/Data/TwinLife/ZA6701_person_wid1_v9-0-0.sav") %>% mutate(sdate_1 = yea_pq + (mon_pq - 1) / 12)
+w2_raw <- read_sav("/Data/TwinLife/ZA6701_person_wid2_v9-0-0.sav") %>% mutate(lev1100_2 = lev1100, lev0500_2 = lev0500, sdate_2 = yea_pq + (mon_pq - 1) / 12)
+w3_raw <- read_sav("/Data/TwinLife/ZA6701_person_wid3_v9-0-0.sav") %>% mutate(lev1100_3 = lev1100, lev0500_3 = lev0500, tra0600_3 = tra0600, sdate_3 = yea_pq + (mon_pq - 1) / 12)
+w4_raw <- read_sav("/Data/TwinLife/ZA6701_person_wid4_v9-0-0.sav") %>% mutate(lev1100_4 = lev1100, lev0500_4 = lev0500, sdate_4 = yea_pq + (mon_pq - 1) / 12)
+w5_raw <- read_sav("/Data/TwinLife/ZA6701_person_wid5_v9-0-0.sav") %>% mutate(lev1100_5 = lev1100, lev0500_5 = lev0500, tra0600_5 = tra0600, sdate_5 = yea_pq + (mon_pq - 1) / 12)
+w6_raw <- read_sav("/Data/TwinLife/ZA6701_person_wid6_v9-0-0.sav") %>% mutate(tra0600_6 = tra0600, sdate_6 = yea_pq + (mon_pq - 1) / 12)
+w7_raw <- read_sav("/Data/TwinLife/ZA6701_person_wid7_v9-0-0.sav") %>% mutate(lev1100_7 = lev1100, lev0500_7 = lev0500, tra0600_7 = tra0600, sdate_7 = yea_pq + (mon_pq - 1) / 12)
+w8_raw <- read_sav("/Data/TwinLife/ZA6701_person_wid8_v9-0-0.sav") %>% mutate(tra0600_8 = tra0600, sdate_8 = yea_pq + (mon_pq - 1) / 12)
+w9_raw <- read_sav("/Data/TwinLife/ZA6701_person_wid9_v9-0-0.sav") %>% mutate(lev1100_9 = lev1100, lev0500_9 = lev0500, tra0600_9 = tra0600, sdate_9 = yea_pq + (mon_pq - 1) / 12)
+cot_raw <- read_sav("/Data/TwinLife/ZA6701_cot_v9-0-0.sav")
 
 longi_partici <- master_raw %>% 
   filter(ptyp_1 %in% c(1,2),  # twins
@@ -158,7 +158,7 @@ child_history <- Reduce(function(x, y) merge(x, y, by = "pid", all = TRUE),
 twindata <- Reduce(function(x, y) merge(x, y, by = "pid", all = TRUE),
                    list(marriage_history, family_form_history, child_history)) %>% 
   left_join(w1, ., by = "pid") 
-write.csv(twindata, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/twindata")
+write.csv(twindata, "/Data/twindata")
 
 
 # socio-demographics
@@ -190,7 +190,7 @@ family_time <- twindata %>%
                           formatC(round(sd(value, na.rm = TRUE), 2), format = "f", digits = 2), ")"))
 
 family_outcome_stats <- rbind(family_event, family_time) 
-write.csv(family_outcome_stats, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/TwinLife/twinlife_family_stats")
+write.csv(family_outcome_stats, "/Results/TwinLife/twinlife_family_stats")
 
 
 # missing data exploration
