@@ -8,9 +8,9 @@ library(haven)
 library(tidyverse)
 library(mice)
 
-UiN_data_orig <- read_sav("N:/durable/Data_analyses/Libor/data/UiN_regfile_030124.sav") 
-demo_siv_orig <- read_sas("N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Data/w21_0246_f_demo_siv.sas7bdat") 
-barnetr_mot <- read_sas("N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Data/w21_0246_f_barnetr_mot.sas7bdat") 
+UiN_data_orig <- read_sav("/data/UiN_regfile_030124.sav") 
+demo_siv_orig <- read_sas("/Loneliness_Family_Transitions/Data/w21_0246_f_demo_siv.sas7bdat") 
+barnetr_mot <- read_sas("/Loneliness_Family_Transitions/Data/w21_0246_f_barnetr_mot.sas7bdat") 
 
 
 ############################
@@ -351,7 +351,7 @@ family_form_data <- UiN_data %>%
          income_4, labor_mark_excl_4,
          relationship_1, relationship_4, friend_support_1, close_friends_1, friend_support_4, close_friends_4, 
          starts_with("loneli"))
-write.csv(family_form_data, "N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Data/family_form_data")
+write.csv(family_form_data, "/Loneliness_Family_Transitions/Data/family_form_data")
 
 
 # loneliness scores
@@ -409,7 +409,7 @@ sample_characteristics <- rbind(sample_charact_cat, sample_charact_conti) %>%
                        ordered = TRUE)) %>%
   arrange(name) %>% 
   select(-median) 
-write.csv(sample_characteristics, "N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Tables/sample_characteristics")
+write.csv(sample_characteristics, "/Loneliness_Family_Transitions/Results/Tables/sample_characteristics")
 
 
 # EXTENDED CONTROLS AND MEDIATORS
@@ -441,7 +441,7 @@ contr_med_stats <- rbind(contr_med_cat, contr_med_conti) %>%
                        ordered = TRUE)) %>%
   arrange(name) %>% 
   select(-median) 
-write.csv(contr_med_stats , "N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Tables/contr_med_stats ")
+write.csv(contr_med_stats , "/Loneliness_Family_Transitions/Results/Tables/contr_med_stats ")
 
 # FAMILY OUTCOMES
 family_event <- family_form_data %>% 
@@ -464,7 +464,7 @@ family_time <- family_form_data %>%
                           formatC(round(sd(value, na.rm = TRUE), 2), format = "f", digits = 2), ")"))
 
 family_outcome_stats <- rbind(family_event, family_time) 
-write.csv(family_outcome_stats, "N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Tables/family_outcome_stats")
+write.csv(family_outcome_stats, "/Loneliness_Family_Transitions/Results/Tables/family_outcome_stats")
 
 
 ### MULTIPLE IMPUTATION ###
@@ -477,7 +477,7 @@ missing_props <- family_form_data %>%
                names_to = "variable",
                values_to = "value") %>% 
   arrange(desc(value))
-write.csv(missing_props, "N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Results/Tables/missing_props")
+write.csv(missing_props, "/Loneliness_Family_Transitions/Results/Tables/missing_props")
 
 
 # dry run for specifying predictors and imputation methods
@@ -506,6 +506,6 @@ Imp1 <- mice(family_form_data,
 plot(Imp1) 
 
 imp_family_form_dataset <-  complete(Imp1, "long") 
-write.csv(imp_family_form_dataset, "N:/durable/Data_analyses/Libor/Loneliness_Family_Transitions/Data/imp_family_form_dataset")
+write.csv(imp_family_form_dataset, "/Loneliness_Family_Transitions/Data/imp_family_form_dataset")
 
 
