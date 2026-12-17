@@ -21,8 +21,8 @@ library(CMAverse)
 
 
 # data loading
-imp_soep_dataset_raw <- read.csv("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/imp_soep_dataset")
-soep_dataset <- read.csv("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/soep_dataset")
+imp_soep_dataset_raw <- read.csv("/Data/imp_soep_dataset")
+soep_dataset <- read.csv("/Data/soep_dataset")
 # n = 3006 persons; 13,900 person-years
 
 # data re-formatting 
@@ -54,7 +54,7 @@ ggplot(imp_soep_dataset_raw[imp_soep_dataset_raw$.imp == 1,],
         axis.text.y = element_blank(),
         axis.ticks.y = element_blank())
 ggsave(filename = "loneliness_distribution.jpeg",
-       path = "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/SOEP", 
+       path = "/Results/SOEP", 
        width = 5, 
        height = 5,  
        bg="white",
@@ -159,7 +159,7 @@ combined_unadj_surv_curves <- plot_grid(surv_curve_cohab, surv_curve_marriage, s
              size = 18, fontfamily = "Times")
 
 ggsave(filename = "combined_unadj_surv_curves.jpeg",
-       path = "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/SOEP", 
+       path = "/Results/SOEP", 
        width = 14, 
        height = 8,  
        bg="white",
@@ -200,7 +200,7 @@ exp_models <- imp_soep_dataset_raw %>%
          ESS_ext_trim = map_dbl(.x = weights_ext_trim,
                               ~ summary(.x)$effective.sample.size["Weighted",]))
 weighted_soep_data <- select(exp_models, .imp, weights_basic, weights_ext, weights_ext_trim)
-save(weighted_soep_data, file = "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/SOEP/weighted_soep_data.RData")
+save(weighted_soep_data, file = "/Results/SOEP/weighted_soep_data.RData")
 
 # assessing covariate balance
 summary(exp_models$weights_ext[[1]]) # extreme weights (> 10) -> trimming 
@@ -237,13 +237,13 @@ love_plot_ext <- love.plot(exp_models$weights_ext_trim[[1]],
                         affect_wellbeing_2010 = "Affective wellbeing")) 
 
 ggsave(filename = "love_plot_ext.jpeg",
-       path = "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/SOEP", 
+       path = "/Results/SOEP", 
        width = 6,
        height = 6,
        device = "jpeg",
        dpi=400)
 
-load("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/SOEP/weighted_data_analysis.RData")
+load("/Results/SOEP/weighted_data_analysis.RData")
 adj_outc_models <- imp_soep_dataset %>%
   group_by(.imp, event_type) %>% 
   nest() %>% 
@@ -294,7 +294,7 @@ adj_results <- select(adj_outc_models, hazard_ratio_basic:surv_prob_diff_ext) %>
 # summarizing effect estimates
 combined_results_raw <- bind_rows(nonadj_results, adj_results) %>% 
   mutate(effect = str_remove(effect, "_(unadj|basic|ext)$"))
-write.csv(combined_results_raw, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/SOEP/combined_results_raw")
+write.csv(combined_results_raw, "/Results/SOEP/combined_results_raw")
 
 
 combined_results <- combined_results_raw %>% 
@@ -306,7 +306,7 @@ combined_results <- combined_results_raw %>%
               values_from = "est") %>% 
   arrange(effect) %>% 
   select(effect, adjustment, cohabitation, marriage, childbirth)
-write.csv(combined_results, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/SOEP/combined_results")
+write.csv(combined_results, "/Results/SOEP/combined_results")
 
 # visualizing adjusted survival curves
 windowsFonts(Times = windowsFont("Times New Roman"))
@@ -373,7 +373,7 @@ combined_adj_surv_curves <- plot_grid(adj_surv_curve_cohab, adj_surv_curve_marri
              size = 18, fontfamily = "Times")
 
 ggsave(filename = "combined_adj_surv_curves.jpeg",
-       path = "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/SOEP", 
+       path = "/Results/SOEP", 
        width = 14, 
        height = 8,  
        bg="white",
@@ -454,7 +454,7 @@ mediate_soep_est <- select(mediate_soep_models, pm, pm_se) %>%
                                     formatC(round(summary(.x)$`upper)`, 2), format = "f", digits = 2), ")"))) %>% 
   ungroup() %>% 
   select(event_type, mediator, pm, pm_full)
-write.csv(mediate_soep_est, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/SOEP/mediate_soep_est")
+write.csv(mediate_soep_est, "/Results/SOEP/mediate_soep_est")
 
 prop_med_plot_soep_data <- mediate_soep_est %>% 
   ungroup() %>% 
@@ -488,7 +488,7 @@ plot_soep_prop_mediated <- ggplot(prop_med_plot_data,
   #guides(fill = guide_colourbar(title.position = "top", title.hjust = 0.5))
 
 ggsave(filename = "plot_soep_prop_mediated.jpeg",
-       path = "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/SOEP", 
+       path = "/Results/SOEP", 
        width = 6.5, 
        height = 10,  
        bg="white",
