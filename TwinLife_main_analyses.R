@@ -14,7 +14,7 @@ library(mice)
 
 
 # data loading
-twindata <- read.csv("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/twindata")
+twindata <- read.csv("/Data/twindata")
 
 # data re-formatting 
 twindata_long <- twindata %>% 
@@ -85,7 +85,7 @@ plot_twin_results <- adj_results %>%
   guides(color = guide_legend(reverse = TRUE))
 
 ggsave(filename = "plot_twin_results.jpeg",
-       path = "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/TwinLife", 
+       path = "/Results/TwinLife", 
        width = 8, 
        height = 3,  
        bg="white",
