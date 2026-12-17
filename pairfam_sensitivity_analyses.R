@@ -20,8 +20,8 @@ library(cowplot)
 
 
 # data loading
-imp_freda_dataset_raw <- read.csv("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/imp_freda_dataset")
-freda_dataset <- read.csv("C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Data/freda_dataset")
+imp_freda_dataset_raw <- read.csv("/Data/imp_freda_dataset")
+freda_dataset <- read.csv("/Data/freda_dataset")
 
 # data re-formatting 
 imp_freda_dataset <- imp_freda_dataset_raw %>% 
@@ -64,7 +64,7 @@ sex_results <- select(sex_models, male, female) %>%
   pivot_wider(names_from = "event_type",
               values_from = "est") %>% 
   select(sex, coh, mar, child)
-write.csv(sex_results, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/Pairfam/sex_results")
+write.csv(sex_results, "/Results/Pairfam/sex_results")
 
 
 ### SD-BASED LONELINESS CONTRAST ###
@@ -95,4 +95,4 @@ twoSD_results <- select(twoSD_models, hazard_ratio_unadj) %>%
   pivot_wider(names_from = "event_type",
               values_from = "est") %>% 
   select(coh, mar, child)
-write.csv(twoSD_results, "C:/Users/hp/Desktop/PhD_Oslo/Research/Loneliness_Social_Transitions/Results/Pairfam/twoSD_results")
+write.csv(twoSD_results, "/Results/Pairfam/twoSD_results")
